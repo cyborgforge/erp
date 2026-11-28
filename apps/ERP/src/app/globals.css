@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: light;
+  --background: #f7f8fa;
+  --foreground: #17231e;
+  --muted: #68756f;
+  --accent: #117a57;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 75% 30%, rgb(17 122 87 / 7%), transparent 36%),
+    var(--background);
+  color: var(--foreground);
+  font-family: 'DM Sans', sans-serif;
+}
+
+.welcome {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  padding: 36px 7vw 28px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.welcome-content {
+  width: min(100%, 620px);
+  margin: auto;
+  padding: 100px 0;
+}
+
+.eyebrow {
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.07em;
+  line-height: 1.08;
+}
+
+.description {
+  max-width: 460px;
+  margin: 24px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 36px;
+  border: 1px solid #e1e8e4;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 70%);
+  padding: 10px 15px;
+  color: #43534b;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #27a675;
+  box-shadow: 0 0 0 3px rgb(39 166 117 / 12%);
+}
+
+footer {
+  color: #8a9690;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .welcome {
+    padding: 24px;
+  }
+
+  .welcome-content {
+    padding: 80px 0;
+  }
+}

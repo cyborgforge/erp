@@ -1,0 +1,17 @@
+{
+  "name": "erp-suite",
+  "private": true,
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2",
+    "typescript": "^5",
+    "prettier": "^3"
+  },
+  "packageManager": "pnpm@12.21.0"
+  
+}
