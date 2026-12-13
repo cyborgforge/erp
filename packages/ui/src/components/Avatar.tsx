@@ -13,9 +13,9 @@ export interface AvatarProps {
 }
 
 const avatarSizes = {
-  sm: "h-6 w-6 text-[9px]",
-  md: "h-7 w-7 text-[10px]",
-  lg: "h-9 w-9 text-[12px]",
+  sm: "h-7 w-7 text-[11px]",
+  md: "h-8 w-8 text-[12px]",
+  lg: "h-10 w-10 text-[14px]",
 };
 
 export function Avatar({

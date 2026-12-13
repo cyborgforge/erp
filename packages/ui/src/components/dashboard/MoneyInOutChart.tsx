@@ -57,17 +57,17 @@ export function MoneyInOutChart({ data, charts }: MoneyInOutChartProps) {
 
           <XAxis
             dataKey="month"
-            tick={{ fill: "#8993A4", fontSize: 10 }}
+            tick={{ fill: "#8993A4", fontSize: 12 }}
             tickLine={false}
             axisLine={{ stroke: "#E1E5EB" }}
           />
 
           <YAxis
             tickFormatter={(value) => `${value}`}
-            tick={{ fill: "#8993A4", fontSize: 9 }}
+            tick={{ fill: "#8993A4", fontSize: 11 }}
             tickLine={false}
             axisLine={false}
-            width={30}
+            width={34}
           />
 
           <Tooltip
@@ -78,7 +78,7 @@ export function MoneyInOutChart({ data, charts }: MoneyInOutChartProps) {
             contentStyle={{
               borderRadius: 6,
               border: "1px solid #E1E5EB",
-              fontSize: 11,
+              fontSize: 13,
             }}
           />
 

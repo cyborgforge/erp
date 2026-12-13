@@ -15,6 +15,7 @@ interface AppShellProps {
   children: ReactNode;
   bindings: ErpBindings;
   pathname: string;
+  pageTitle?: string;
   sections: NavigationSectionConfig[];
   initialSidebarPinned?: boolean;
   onGlobalPanelOpen?: (panel: GlobalPanel) => void;
@@ -25,6 +26,7 @@ export function AppShell({
   children,
   bindings,
   pathname,
+  pageTitle = "Home",
   sections,
   initialSidebarPinned = false,
   onGlobalPanelOpen,
@@ -38,11 +40,12 @@ export function AppShell({
     <ErpContext.Provider value={bindings}>
       <div className={cn("min-h-screen bg-[#F5F6F8]", className)}>
         <TopBar
+          pageTitle={pageTitle}
           onOpenPanel={onGlobalPanelOpen}
           className="fixed inset-x-0 top-0 z-[100]"
         />
 
-        <div className="flex min-h-screen items-stretch pt-[44px]">
+        <div className="flex min-h-screen items-stretch pt-[48px]">
           <Sidebar
             sections={sections}
             pinned={sidebarPinned}
@@ -50,7 +53,7 @@ export function AppShell({
             onPinChange={setSidebarPinned}
           />
 
-          <Workspace className="min-h-[calc(100vh-44px)]">
+          <Workspace className="min-h-[calc(100vh-48px)]">
             {children}
           </Workspace>
         </div>

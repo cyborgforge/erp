@@ -3,7 +3,6 @@
 
 import { useErpBindings, type ErpBindings } from "../shell/ErpBindings";
 import {
-  cloneElement,
   useCallback,
   useEffect,
   useRef,
@@ -15,7 +14,6 @@ import { useTopBarPopup } from "./TopBarPopupContext";
 
 
 import type { ButtonProps } from "@erp/ui/components/Button";
-import { KeyboardHint } from "@erp/ui/components/KeyboardHint";
 
 interface QuickCreateAction {
   id: string;
@@ -75,7 +73,6 @@ export function QuickCreateMenu({
   onSelect,
 }: QuickCreateMenuProps) {
   const { router, icons } = useErpBindings();
-  const { ChevronDown } = icons;
   const actions = providedActions ?? getQuickCreateActions(icons);
 
 const [open, setOpen] = useTopBarPopup("quick-create");
@@ -133,16 +130,6 @@ const [open, setOpen] = useTopBarPopup("quick-create");
     };
   }, [openMenu, clearCloseTimer]);
 
-  // Keep the shared Button. Change only its trailing icon area.
-  const enhancedTrigger = cloneElement<ButtonProps>(trigger, {
-    rightIcon: (
-      <span className="inline-flex items-center gap-1">
-        {open && <KeyboardHint keys={["Alt", "C"]} />}
-        <ChevronDown size={12} />
-      </span>
-    ),
-  });
-
   return (
     <div
       className="inline-flex shrink-0"
@@ -157,7 +144,8 @@ const [open, setOpen] = useTopBarPopup("quick-create");
         }}
       >
         <PopoverPrimitive.Trigger asChild>
-          {enhancedTrigger}
+          {/* Pass the caller's button through unchanged, including its icons. */}
+          {trigger}
         </PopoverPrimitive.Trigger>
 
         <PopoverPrimitive.Portal>

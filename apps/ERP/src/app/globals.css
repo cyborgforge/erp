@@ -27,6 +27,106 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+@media (min-width: 768px) {
+  body [class*="text-[8px]"] {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  body [class*="text-[9px]"] {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  body [class*="text-[10px]"] {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  body [class*="text-[11px]"] {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  body [class*="text-[12px]"] {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  body [class*="text-[13px]"] {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  body [class*="h-[22px]"] {
+    height: 26px;
+  }
+
+  body [class*="h-[24px]"] {
+    height: 28px;
+  }
+
+  body [class*="h-[25px]"] {
+    height: 29px;
+  }
+
+  body [class*="h-[28px]"] {
+    height: 32px;
+  }
+
+  body [class*="h-[29px]"] {
+    height: 33px;
+  }
+
+  body [class*="h-[30px]"] {
+    height: 34px;
+  }
+
+  body [class*="h-[34px]"] {
+    height: 38px;
+  }
+
+  body [class*="rounded-[3px]"] {
+    border-radius: 4px;
+  }
+
+  body [class*="rounded-[4px]"] {
+    border-radius: 5px;
+  }
+
+  body [class*="rounded-[5px]"] {
+    border-radius: 6px;
+  }
+
+  body [class*="rounded-[8px]"] {
+    border-radius: 10px;
+  }
+
+  body button[class~="w-7"] {
+    width: 32px;
+  }
+
+  body svg.lucide[width="8"][height="8"],
+  body svg.lucide[width="9"][height="9"] {
+    width: 12px;
+    height: 12px;
+  }
+
+  body svg.lucide[width="10"][height="10"],
+  body svg.lucide[width="11"][height="11"] {
+    width: 14px;
+    height: 14px;
+  }
+
+  body svg.lucide[width="12"][height="12"],
+  body svg.lucide[width="13"][height="13"],
+  body svg.lucide[width="14"][height="14"],
+  body svg.lucide[width="15"][height="15"] {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 /* Hide scrollbars everywhere without disabling scrolling */
 * {
   scrollbar-width: none !important;

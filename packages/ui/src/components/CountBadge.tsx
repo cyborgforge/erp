@@ -18,8 +18,8 @@ const variants = {
 };
 
 const sizes = {
-  sm: "min-h-[16px] min-w-[16px] px-1 text-[9px]",
-  md: "min-h-[19px] min-w-[19px] px-1.5 text-[10px]",
+  sm: "min-h-[20px] min-w-[20px] px-1.5 text-[11px]",
+  md: "min-h-[24px] min-w-[24px] px-2 text-[12px]",
 };
 
 export function CountBadge({

@@ -27,7 +27,10 @@ import {
   FileClock,
 } from "lucide-react";
 
-import type { NavigationSectionConfig } from "@erp/ui/components/shell/Sidebar";
+import type {
+  NavigationItemConfig,
+  NavigationSectionConfig,
+} from "@erp/ui/components/shell/Sidebar";
 
 export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
   {
@@ -35,6 +38,7 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
     items: [
       {
         label: "Dashboard",
+        pageTitle: "Home",
         href: "/",
         icon: LayoutDashboard,
       },
@@ -60,6 +64,7 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
         children: [
           {
             label: "Invoices",
+            pageTitle: "Sales Invoices",
             href: "/sales/invoices",
             icon: FileText,
             meta: "142",
@@ -105,6 +110,7 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
           },
           {
             label: "Monthly GSTR-1 Register",
+            pageTitle: "GST Reconciliation",
             href: "/gst/reconciliation",
             icon: CalendarDays,
             showArrow: true,
@@ -228,6 +234,17 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
     ],
   },
   {
+    title: "MASTER DATA",
+    items: [
+      {
+        label: "Item Master",
+        pageTitle: "Item Master",
+        href: "/master/items",
+        icon: Package,
+      },
+    ],
+  },
+  {
     title: "FINANCE",
     items: [
       {
@@ -308,3 +325,51 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
     ],
   },
 ];
+
+export function getPageTitle(pathname: string): string {
+  const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+
+  if (normalizedPath === "/") {
+    return "Home";
+  }
+
+  const findTitle = (
+    items: NavigationItemConfig[],
+  ): string | undefined => {
+    for (const item of items) {
+      if (item.href?.replace(/\/+$/, "") === normalizedPath) {
+        return item.pageTitle ?? item.label;
+      }
+
+      const childTitle = item.children && findTitle(item.children);
+      if (childTitle) {
+        return childTitle;
+      }
+    }
+
+    return undefined;
+  };
+
+  for (const section of NAVIGATION_SECTIONS) {
+    const configuredTitle = findTitle(section.items);
+    if (configuredTitle) {
+      return configuredTitle;
+    }
+  }
+
+  if (/^\/inventory\/items\/[^/]+$/.test(normalizedPath)) {
+    return "Item Details";
+  }
+
+  return normalizedPath
+    .split("/")
+    .filter(Boolean)
+    .map((segment) =>
+      segment
+        .replace(/[-_]+/g, " ")
+        .split(" ")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" "),
+    )
+    .join(" ");
+}

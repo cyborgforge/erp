@@ -1,0 +1,4 @@
+project_id = "erp-backend"
+
+[functions]
+verify_jwt = true

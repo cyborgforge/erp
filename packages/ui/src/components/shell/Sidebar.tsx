@@ -77,7 +77,7 @@ export function Sidebar({
   return (
     <div
       className={cn(
-        "relative h-[calc(100vh-44px)] shrink-0",
+        "relative h-[calc(100vh-48px)] shrink-0",
         pinned ? "w-[216px]" : "w-[56px]"
       )}
     >
@@ -88,7 +88,7 @@ export function Sidebar({
         }}
         onMouseLeave={() => setHovered(false)}
         className={cn(
-          "fixed bottom-0 left-0 top-[44px] z-40",
+          "fixed bottom-0 left-0 top-[48px] z-40",
           "flex min-h-0 flex-col",
           "bg-[#1E2433] text-white",
           "transition-[width] duration-150 ease-out",
@@ -96,7 +96,7 @@ export function Sidebar({
         )}
       >
         {/* Hub header */}
-        <div className="flex h-[42px] shrink-0 items-center px-2">
+        <div className="flex h-[48px] shrink-0 items-center px-2">
           <Button
             variant="ghost"
             size="sm"
@@ -224,4 +224,7 @@ export function Sidebar({
 
 export default Sidebar;
 
-export type { NavigationSectionConfig } from "./navigation-types";
+export type {
+  NavigationItemConfig,
+  NavigationSectionConfig,
+} from "./navigation-types";

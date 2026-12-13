@@ -31,7 +31,7 @@ export function KpiCard({
     <Card
       padding="sm"
       className={cn(
-        "min-h-[124px] min-w-0",
+        "min-h-[136px] min-w-0",
         onClick && "cursor-pointer hover:border-[#CBD5E1]"
       )}
       onClick={onClick}
@@ -42,7 +42,7 @@ export function KpiCard({
         </h2>
 
         <span
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px]"
           style={{
             color: iconColor,
             backgroundColor: iconBackground,

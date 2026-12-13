@@ -256,8 +256,8 @@ const [open, setOpen] = useTopBarPopup("search");  const [query, setQuery] = use
       <Popover.Anchor asChild>
         <div
           className={cn(
-            "ml-1.5 flex h-7 w-[clamp(210px,24vw,320px)]",
-            "min-w-[400px] shrink items-center gap-1",
+            "flex h-8 w-[clamp(180px,24vw,320px)]",
+            "min-w-[180px] shrink items-center gap-1 xl:min-w-[400px]",
             "rounded-[5px] border border-[#E1E5EB]",
             "bg-[#FAFBFC] px-1.5 transition-colors",
             open
@@ -266,7 +266,7 @@ const [open, setOpen] = useTopBarPopup("search");  const [query, setQuery] = use
           )}
           onClick={openSearch}
         >
-          <select
+          {/* <select
             aria-label="Search category"
             value={scope}
             onChange={(event) =>
@@ -287,7 +287,7 @@ const [open, setOpen] = useTopBarPopup("search");  const [query, setQuery] = use
           <Separator
             orientation="vertical"
             className="h-4 shrink-0"
-          />
+          /> */}
 
           <div className="min-w-0 flex-1">
             <Input
@@ -316,7 +316,7 @@ const [open, setOpen] = useTopBarPopup("search");  const [query, setQuery] = use
               aria-label="Search invoices, parties, items and pages"
               size="sm"
               leftIcon={<Search size={12} />}
-              wrapperClassName="h-6 gap-1 border-0 bg-transparent px-0 focus-within:border-0 focus-within:ring-0"
+              wrapperClassName="h-7 gap-1 border-0 bg-transparent px-0 focus-within:border-0 focus-within:ring-0"
               inputClassName={cn(
                 "text-[10px] text-[#273142]",
                 "caret-[#0B57D0]",

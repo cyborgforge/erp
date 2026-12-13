@@ -80,17 +80,17 @@ export function SalesPurchasesChart({ data, charts }: SalesPurchasesChartProps) 
 
           <XAxis
             dataKey="month"
-            tick={{ fill: "#8993A4", fontSize: 10 }}
+            tick={{ fill: "#8993A4", fontSize: 12 }}
             tickLine={false}
             axisLine={{ stroke: "#E1E5EB" }}
           />
 
           <YAxis
             tickFormatter={(value) => `₹${value}`}
-            tick={{ fill: "#8993A4", fontSize: 9 }}
+            tick={{ fill: "#8993A4", fontSize: 11 }}
             tickLine={false}
             axisLine={false}
-            width={36}
+            width={40}
           />
 
           <Tooltip
@@ -103,7 +103,7 @@ export function SalesPurchasesChart({ data, charts }: SalesPurchasesChartProps) 
             contentStyle={{
               borderRadius: 6,
               border: "1px solid #E1E5EB",
-              fontSize: 11,
+              fontSize: 13,
             }}
           />
 

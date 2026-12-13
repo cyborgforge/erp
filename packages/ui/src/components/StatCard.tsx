@@ -23,7 +23,7 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <Card
-      className="min-w-0 rounded-[8px] border border-[#E3E8EF] bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]"
+      className="min-w-0 rounded-[10px] border border-[#E3E8EF] bg-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.025)]"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 className="truncate text-[10px] font-medium text-[#718096]">
@@ -31,7 +31,7 @@ export function StatCard({
         </h2>
 
         <span
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[5px]"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[6px]"
           style={{
             color: iconColor,
             backgroundColor: iconBackground,

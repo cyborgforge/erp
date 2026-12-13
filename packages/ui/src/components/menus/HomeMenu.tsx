@@ -159,14 +159,15 @@ export function HomeMenu({
                     {item.label}
                   </span>
 
-                  <span className="shrink-0 text-[9px] font-normal text-[#8993A4]">
+                  {/* <span className="shrink-0 text-[9px] font-normal text-[#8993A4]">
                     {item.category}
-                  </span>
+                  </span> */}
                 </span>
               }
               rightContent={
                 <span className="whitespace-nowrap text-[8px] font-normal text-[#7A8799]">
-                  {item.time}
+                  {item.category}
+                  {/* {item.time} */}
                 </span>
               }
               onSelect={() => setOpen(false)}

@@ -68,7 +68,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { NAVIGATION_SECTIONS } from "./navigation";
+import { getPageTitle, NAVIGATION_SECTIONS } from "./navigation";
 
 const icons = {
   AlertCircle,
@@ -138,5 +138,10 @@ export function useErpShell() {
   const router = useRouter();
   const pathname = usePathname() || "/";
   const bindings = useMemo(() => ({ icons, Link, router, Dialog, createPortal }), [router]);
-  return { bindings, pathname, sections: NAVIGATION_SECTIONS };
+  return {
+    bindings,
+    pathname,
+    pageTitle: getPageTitle(pathname),
+    sections: NAVIGATION_SECTIONS,
+  };
 }

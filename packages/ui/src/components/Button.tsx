@@ -11,7 +11,7 @@ import { cn } from "../lib/utils";
 const buttonVariants = cva(
   [
     "inline-flex shrink-0 items-center justify-center whitespace-nowrap",
-    "gap-1.5 rounded-[5px] font-medium",
+    "gap-1.5 rounded-[6px] font-medium",
     "transition-colors duration-150",
     "focus-visible:outline-none focus-visible:ring-2",
     "focus-visible:ring-[#0B57D0] focus-visible:ring-offset-1",
@@ -38,9 +38,9 @@ const buttonVariants = cva(
       },
 
       size: {
-        xs: "h-6 px-2 text-[11px]",
-        sm: "h-7 px-2.5 text-[12px]",
-        md: "h-8 px-3 text-[13px]",
+        xs: "h-7 px-2.5 text-[12px]",
+        sm: "h-8 px-3 text-[13px]",
+        md: "h-9 px-3.5 text-[14px]",
       },
 
       fullWidth: {
@@ -89,7 +89,7 @@ function toCssLength(
   value: number | string
 ): string {
   return typeof value === "number"
-    ? `${value}px`
+    ? `${Math.round(value * 1.1)}px`
     : value;
 }
 
@@ -107,7 +107,7 @@ export const Button = React.forwardRef<
     paddingX,
     paddingY,
     gap,
-    iconSize = 14,
+    iconSize = 16,
     fullWidth = false,
     loading = false,
     ariaLabel,
@@ -132,7 +132,7 @@ export const Button = React.forwardRef<
       ? { paddingBlock: toCssLength(paddingY) }
       : {}),
     ...(gap !== undefined
-      ? { gap: `${gap}px` }
+      ? { gap: `${Math.round(gap * 1.1)}px` }
       : {}),
     "--button-icon-size": `${iconSize}px`,
   } as React.CSSProperties;

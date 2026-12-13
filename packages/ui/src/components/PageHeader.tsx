@@ -20,12 +20,12 @@ export function PageHeader({
   return (
     <div
       className={cn(
-        "mb-3 flex min-w-0 flex-wrap items-start",
-        "justify-between gap-3",
+        "mb-3 flex min-w-0 flex-wrap items-start justify-end gap-3",
+        //"justify-between gap-3",
         className
       )}
     >
-      <div className="min-w-0">
+      {/* <div className="min-w-0">
         <h1 className="text-[18px] font-semibold leading-6 text-[#273142]">
           {title}
         </h1>
@@ -43,7 +43,7 @@ export function PageHeader({
             {context && <span>{context}</span>}
           </p>
         )}
-      </div>
+      </div> */}
 
       {actions && (
         <div className="flex shrink-0 flex-wrap items-center gap-2">

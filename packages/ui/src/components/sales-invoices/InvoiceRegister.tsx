@@ -469,14 +469,24 @@ export function InvoiceRegister({ salesInvoices, invoiceSummary }: InvoiceRegist
               key={tab.id}
               type="button"
               onClick={() => changeTab(tab.id)}
-              className={`flex h-[34px] shrink-0 items-center gap-1.5 border-b-2 px-0.5 text-[9px] transition-colors ${
+              className={`flex h-[34px] font-semibold shrink-0 items-center gap-1.5 border-b-2 px-0.5 text-[12px] transition-colors ${
                 active
-                  ? "border-[#0B57D0] font-semibold text-[#0B57D0]"
+                  ? "border-[#0B57D0] font-bold text-[#0B57D0]"
                   : "border-transparent text-[#64748B] hover:text-[#273142]"
               }`}
             >
-              {tab.label}
+              <span
+                 className={`font-light text-[9px] text-transparent hover:text-[#273142] ${ 
+                active
+                  ? "border-[#0B57D0] font-light text-[#0B57D0]"
+                  : "border-transparent text-[#64748B] hover:text-[#273142]"
+              }`}
+              >
 
+              {"[Alt + 1]"}
+              
+              </span>
+              {tab.label}
               <span
                 className={`rounded-full px-1.5 py-0.5 text-[8px] ${
                   active
@@ -486,6 +496,9 @@ export function InvoiceRegister({ salesInvoices, invoiceSummary }: InvoiceRegist
               >
                 {tab.count}
               </span>
+
+              
+                
             </button>
           );
         })}

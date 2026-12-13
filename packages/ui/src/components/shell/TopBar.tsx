@@ -33,6 +33,7 @@ export type GlobalPanel =
 
 interface TopBarProps {
   currentBranch?: string;
+  pageTitle?: string;
   userName?: string;
   userRole?: string;
   notificationCount?: number;
@@ -66,14 +67,15 @@ const BRANCHES: BranchOption[] = [
 
 export function TopBar({
   currentBranch,
-  userName = "Kavitha Selvam",
-  userRole = "Admin · TN Hub",
+  pageTitle = "Home",
+  userName = "Elango",
+  userRole = "Admin · Tuticorin",
   notificationCount = 3,
   onOpenPanel,
   className,
 }: TopBarProps) {
   const { Link, router, icons } = useErpBindings();
-  const { Bell, ListChecks, Building2, ChevronDown, House, Plus, Settings, ShieldCheck, Star } = icons;
+  const { Bell, ListChecks, Building2, ChevronDown, Plus, Settings, Star } = icons;
 
 
   const initialBranchId =
@@ -90,8 +92,8 @@ export function TopBar({
   return (
     <header
       className={cn(
-        "relative z-50 flex h-[44px] w-full shrink-0",
-        "items-center gap-2.5 border-b border-[#E5E7EB]",
+        "relative z-50 flex h-[48px] w-full shrink-0",
+        "items-center gap-1 xl:gap-2.5 border-b border-[#E5E7EB]",
         "bg-white px-2.5",
         className
       )}
@@ -99,25 +101,29 @@ export function TopBar({
       {/* Brand */}
       <Link
         href="/"
-        aria-label="Kural ERP Home"
+        aria-label="ERP Home"
         className="flex shrink-0 items-center gap-1.5"
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] bg-[#0B57D0] text-white">
-          <ShieldCheck size={17} strokeWidth={2} />
-        </span>
+        <img
+          src="/onlylogo.png"
+          alt=""
+          width={32}
+          height={32}
+          className="h-8 w-8 shrink-0 object-contain"
+        />
 
         <span className="hidden min-w-0 flex-col sm:flex">
           <span className="text-[10px] font-bold leading-[12px] text-[#273142]">
-            Kural ERP
+            ERP
           </span>
           <span className="text-[8px] leading-[10px] text-[#7A8799]">
-            Enterprise Cloud
+            Cloud
           </span>
         </span>
       </Link>
 
       {/* Home */}
-      <div className="shrink-0">
+      <div className="shrink-0 ml-5.5">
         <HomeMenu
           trigger={
             <Button
@@ -126,8 +132,7 @@ export function TopBar({
               height={28}
               paddingX={7}
               gap={5}
-              leftIcon={<House size={14} />}
-              label="Home"
+              label={pageTitle}
               rightIcon={<ChevronDown size={12} />}
               className="border-0 bg-transparent shadow-none outline-none hover:bg-[#F5F7FA] focus-visible:ring-0"
             />
@@ -136,78 +141,77 @@ export function TopBar({
       </div>
 
       {/* Global search, anchored dropdown */}
-      <GlobalSearch
-        onOpen={() => onOpenPanel?.("search")}
-      />
-
-      {/* Pinned shortcuts */}
-      <div className="shrink-0">
-        <ShortcutPanel
-          trigger={
-            <Button
-              variant="ghost"
-              size="xs"
-              height={28}
-              paddingX={0}
-              leftIcon={
-                <Star
-                  size={14}
-                  strokeWidth={1.8}
-                  className="text-[#D97706]"
-                />
-              }
-              ariaLabel="Pinned shortcuts"
-              className="w-7 justify-center rounded-[5px] border border-[#F0E1B6] bg-[#FFFBEB] text-[#B77908] hover:bg-[#FFF5D6]"
-            />
-          }
-        />
-      </div>
-
-      {/* Watchlist */}
-      <div className="hidden shrink-0 sm:block">
-        <WatchlistPanel
-          trigger={
-            <Button
-              variant="outline"
-              size="xs"
-              height={28}
-              paddingX={8}
-              gap={6}
-              leftIcon={<ListChecks size={14} strokeWidth={1.8} />}
-              label="Watchlist"
-              rightIcon={
-                <span className="rounded-[3px] bg-[#EAF7EF] px-1.5 py-0.5 text-[9px] font-medium leading-none text-[#18794E]">
-                  Live
-                </span>
-              }
-            />
-          }
-          onOpenOperationsCenter={() => router.push("/operations")}
-          onConfigure={() => router.push("/settings/watchlist")}
-        />
+      <div className="shrink-0 xl:absolute xl:left-1/2 xl:top-1/2 xl:-translate-x-1/2 xl:-translate-y-1/2">
+        <GlobalSearch onOpen={() => onOpenPanel?.("search")} />
       </div>
 
 
-      {/* Quick Create: its menu controls the hover shortcut */}
-      <div className="shrink-0">
-        <QuickCreateMenu
-          trigger={
-            <Button
-              variant="primary"
-              size="xs"
-              height={30}
-              paddingX={8}
-              gap={5}
-              leftIcon={<Plus size={14} />}
-              label="Quick Create"
-              rightIcon={<ChevronDown size={12} />}
-              className="rounded-[5px]"
-            />
-          }
-        />
+      <div className="flex shrink-0 items-center gap-1 xl:absolute xl:left-1/2 xl:top-1/2 xl:translate-x-[210px] xl:-translate-y-1/2 xl:gap-2.5">
+        {/* Quick Create: its menu controls the hover shortcut */}
+        <div className="shrink-0">
+          <QuickCreateMenu
+            trigger={
+              <Button
+                variant="primary"
+                size="xs"
+                height={30}
+                paddingX={8}
+                gap={5}
+                leftIcon={<Plus size={14} />}
+                label="Quick Create"
+                // rightIcon={undefined /* <ChevronDown size={12} /> */}
+                className="rounded-[5px]"
+              />
+            }
+          />
+        </div>
+
+        {/* Pinned shortcuts */}
+        <div className="shrink-0">
+          <ShortcutPanel
+            trigger={
+              <Button
+                variant="ghost"
+                size="xs"
+                height={28}
+                paddingX={0}
+                leftIcon={
+                  <Star
+                    size={14}
+                    strokeWidth={1.8}
+                    className="text-[#D97706]"
+                  />
+                }
+                ariaLabel="Pinned shortcuts"
+                className="w-7 justify-center rounded-[5px] border border-[#F0E1B6] bg-[#FFFBEB] text-[#B77908] hover:bg-[#FFF5D6]"
+              />
+            }
+          />
+        </div>
+
+        {/* Watchlist */}
+        <div className="hidden shrink-0 sm:block">
+          <WatchlistPanel
+            trigger={
+              <Button
+                variant="outline"
+                size="xs"
+                height={28}
+                paddingX={0}
+                leftIcon={<ListChecks size={14} strokeWidth={1.8} />}
+                ariaLabel="Watchlist"
+                className="w-7 justify-center"
+              />
+            }
+            onOpenOperationsCenter={() => router.push("/operations")}
+            onConfigure={() => router.push("/settings/watchlist")}
+          />
+        </div>
       </div>
+
+
       {/* Branch selector */}
-      <div className="hidden min-w-0 shrink xl:block">
+      {/* <div className="hidden min-w-0 shrink xl:block">
         <BranchSwitcher
           trigger={
             <Button
@@ -233,7 +237,7 @@ export function TopBar({
           }}
           onAddBranch={() => router.push("/settings/branches")}
         />
-      </div>
+      </div> */}
 
 
       <div className="min-w-1 flex-1" />
@@ -288,11 +292,11 @@ export function TopBar({
               variant="ghost"
               size="xs"
               height={34}
-              paddingX={4}
-              gap={7}
+              paddingX={0}
+              gap={4}
               leftIcon={<Avatar fallback="KS" size="md" />}
               label={
-                <span className="hidden min-w-0 flex-col text-left lg:flex">
+                <span className="hidden min-w-0 flex-col text-left xl:flex">
                   <span className="max-w-[105px] truncate text-[10px] font-semibold leading-[13px] text-[#273142]">
                     {userName}
                   </span>

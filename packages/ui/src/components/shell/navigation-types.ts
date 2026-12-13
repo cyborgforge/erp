@@ -9,6 +9,7 @@ export type NavigationMetaVariant =
 
 export interface NavigationItemConfig {
   label: string;
+  pageTitle?: string;
   href?: string;
   icon: ErpIcon;
 

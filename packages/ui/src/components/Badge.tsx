@@ -63,9 +63,9 @@ const dotColors: Record<BadgeVariant, string> = {
 };
 
 const sizes = {
-  xs: "min-h-[15px] px-1.5 text-[9px]",
-  sm: "min-h-[18px] px-2 text-[10px]",
-  md: "min-h-[22px] px-2.5 text-[11px]",
+  xs: "min-h-[18px] px-2 text-[11px]",
+  sm: "min-h-[20px] px-2.5 text-[12px]",
+  md: "min-h-[24px] px-3 text-[13px]",
 };
 
 export function Badge({

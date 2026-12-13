@@ -18,9 +18,9 @@ export interface InputProps
 }
 
 const inputSizes = {
-  sm: "h-7 text-[11px]",
-  md: "h-8 text-[12px]",
-  lg: "h-9 text-[13px]",
+  sm: "h-8 text-[12px]",
+  md: "h-9 text-[14px]",
+  lg: "h-10 text-[15px]",
 };
 
 export const Input = React.forwardRef<
@@ -50,7 +50,7 @@ export const Input = React.forwardRef<
       {label && (
         <label
           htmlFor={inputId}
-          className="mb-1.5 block text-[12px] font-medium text-[#334155]"
+          className="mb-1.5 block text-[14px] font-medium text-[#334155]"
         >
           {label}
         </label>
@@ -59,7 +59,7 @@ export const Input = React.forwardRef<
       <div
         className={cn(
           "flex min-w-0 items-center gap-2",
-          "rounded-[5px] border border-[#E1E5EB]",
+          "rounded-[6px] border border-[#E1E5EB]",
           "bg-white px-2.5",
           "transition-colors focus-within:border-[#0B57D0]",
           "focus-within:ring-1 focus-within:ring-[#0B57D0]/20",
@@ -71,7 +71,7 @@ export const Input = React.forwardRef<
       >
         {leftIcon && (
           <span
-            className="flex shrink-0 items-center text-[#8993A4] [&_svg]:h-3.5 [&_svg]:w-3.5"
+            className="flex shrink-0 items-center text-[#8993A4] [&_svg]:h-4 [&_svg]:w-4"
             aria-hidden="true"
           >
             {leftIcon}
@@ -97,7 +97,7 @@ export const Input = React.forwardRef<
 
         {rightIcon && (
           <span
-            className="flex shrink-0 items-center text-[#8993A4] [&_svg]:h-3.5 [&_svg]:w-3.5"
+            className="flex shrink-0 items-center text-[#8993A4] [&_svg]:h-4 [&_svg]:w-4"
             aria-hidden="true"
           >
             {rightIcon}
@@ -108,7 +108,7 @@ export const Input = React.forwardRef<
       {error && (
         <p
           id={`${inputId}-error`}
-          className="mt-1 text-[11px] text-[#DC2626]"
+          className="mt-1 text-[13px] text-[#DC2626]"
           role="alert"
         >
           {error}

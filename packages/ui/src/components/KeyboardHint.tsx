@@ -32,8 +32,8 @@ export function KeyboardHint({
             "rounded-[3px] border border-[#E2E6EC]",
             "bg-[#FAFBFC] font-medium text-[#64748B]",
             size === "xs"
-              ? "min-h-[16px] min-w-[16px] px-1 text-[9px]"
-              : "min-h-[20px] min-w-[20px] px-1.5 text-[10px]"
+              ? "min-h-[20px] min-w-[20px] px-1.5 text-[11px]"
+              : "min-h-[24px] min-w-[24px] px-2 text-[12px]"
           )}
         >
           {key}

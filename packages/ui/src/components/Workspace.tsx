@@ -16,7 +16,7 @@ export function Workspace({
       className={cn(
         "relative min-w-0 flex-1",
         "bg-[#F5F6F8]",
-        "p-3 lg:p-[14px]",
+        "p-4 lg:p-[18px]",
         className
       )}
     >

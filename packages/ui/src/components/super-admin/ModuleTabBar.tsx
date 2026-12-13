@@ -322,7 +322,7 @@ export function ModuleTabBar() {
   return (
     <div
       ref={rootRef}
-      className="sticky top-[44px] z-30 -mx-3 -mt-3 lg:-mx-[14px] lg:-mt-[14px]"
+      className="sticky top-[48px] z-30 -mx-4 -mt-4 lg:-mx-[18px] lg:-mt-[18px]"
     >
       <nav
         aria-label="ERP modules"
