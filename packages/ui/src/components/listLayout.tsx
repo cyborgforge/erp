@@ -123,6 +123,7 @@ export function ListLayout<T>({
       const quick = filters.find((filter) => filter.id === field);
       return quick ? quick.getValue(item) : (item as Record<string, unknown>)[field];
   }), [filters, group]);
+  const filterActive = !serverSide && (search.trim().length > 0 || group.conditions.length > 0);
   const visibleData = useMemo(() => {
     if (serverSide || listType === "hierarchical") return data;
     return data.filter(matchesRow);
@@ -169,7 +170,7 @@ export function ListLayout<T>({
           {viewFilters && <div className="flex shrink-0 items-center gap-2">{viewFilters}</div>}
         </div>}
         {listType === "hierarchical" && getChildren ? <HierarchicalList
-          columns={columns} data={visibleData} getRowId={getRowId} getChildren={getChildren} matchesRow={serverSide ? () => true : matchesRow}
+          columns={columns} data={visibleData} getRowId={getRowId} getChildren={getChildren} matchesRow={serverSide ? () => true : matchesRow} filterActive={filterActive}
           loading={loading} error={error} emptyLabel={emptyLabel} pageSize={pageSize} pagination={pagination}
           stickyColumnId={stickyColumnId} showColumnToggle={showColumnToggle} visibleColumnIds={visibleColumnIds}
           onVisibleColumnIdsChange={onVisibleColumnIdsChange} rowActions={rowActions} bulkActions={bulkActions}

@@ -242,6 +242,12 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
         href: "/master/items",
         icon: Package,
       },
+      {
+        label: "Facilities",
+        pageTitle: "Facilities",
+        href: "/master/facility",
+        icon: Building2,
+      },
     ],
   },
   {

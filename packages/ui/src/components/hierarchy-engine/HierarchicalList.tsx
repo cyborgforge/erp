@@ -37,9 +37,10 @@ export interface HierarchicalListProps<T> extends Omit<TableEngineProps<T>, "col
   getRowId: (row: T) => string;
   getChildren: (row: T) => readonly T[] | null | undefined;
   matchesRow: (row: T) => boolean;
+  filterActive: boolean;
 }
 
-export function HierarchicalList<T>({ columns, data, getRowId, getChildren, matchesRow, ...tableProps }: HierarchicalListProps<T>) {
+export function HierarchicalList<T>({ columns, data, getRowId, getChildren, matchesRow, filterActive, ...tableProps }: HierarchicalListProps<T>) {
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
   const { rows, metadata } = useMemo(() => {
     const visited = new Set<string>();
@@ -52,7 +53,8 @@ export function HierarchicalList<T>({ columns, data, getRowId, getChildren, matc
         const nextAncestry = new Set(ancestry);
         nextAncestry.add(id);
         const children = buildVisibleTree(getChildren(row) ?? [], nextAncestry);
-        if (matchesRow(row) || children.length > 0) nodes.push({ row, id, children });
+        if (!filterActive || matchesRow(row)) nodes.push({ row, id, children });
+        else nodes.push(...children);
       }
       return nodes;
     };
@@ -63,12 +65,12 @@ export function HierarchicalList<T>({ columns, data, getRowId, getChildren, matc
       for (const node of nodes) {
         metadata.set(node.id, { depth, hasChildren: node.children.length > 0 });
         rows.push(node.row);
-        if (node.children.length > 0 && expandedIds.has(node.id)) appendExpanded(node.children, depth + 1);
+        if (node.children.length > 0 && (filterActive || expandedIds.has(node.id))) appendExpanded(node.children, depth + 1);
       }
     };
     appendExpanded(tree, 0);
     return { rows, metadata };
-  }, [data, expandedIds, getChildren, getRowId, matchesRow]);
+  }, [data, expandedIds, filterActive, getChildren, getRowId, matchesRow]);
 
   const toggle = (id: string) => setExpandedIds((current) => {
     const next = new Set(current);
@@ -80,7 +82,7 @@ export function HierarchicalList<T>({ columns, data, getRowId, getChildren, matc
   const renderCell = (column: DataTableColumn<T>) => (row: T) => {
     const id = getRowId(row);
     const item = metadata.get(id) ?? { depth: 0, hasChildren: false };
-    return <HierarchyCell row={row} column={column} depth={item.depth} hasChildren={item.hasChildren} expanded={expandedIds.has(id)} onToggle={() => toggle(id)} rowId={id} />;
+    return <HierarchyCell row={row} column={column} depth={item.depth} hasChildren={item.hasChildren && !filterActive} expanded={expandedIds.has(id)} onToggle={() => toggle(id)} rowId={id} />;
   };
   const hierarchyColumns = columns.length > 0
     ? columns.map((column, index) => ({ ...column, sortValue: undefined, ...(index === 0 ? { hideable: false, cell: renderCell(column) } : {}) }))

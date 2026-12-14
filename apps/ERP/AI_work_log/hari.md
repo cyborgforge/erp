@@ -63,7 +63,8 @@
 - Centralized reusable table contracts in packages/ui/src/components/table-engine/types.ts and added a table-engine barrel export while preserving the existing DataTable import path.
 - Extracted native table header, body, and row rendering into focused components; moved custom scrollbar rendering into its own component while retaining pointer and keyboard behavior in the table coordinator.
 - Preserved existing columns, cell renderers, selection, sorting, pagination, sticky columns, row/bulk actions, loading/error/empty states, and horizontal scrolling.
-- UI and ERP TypeScript checks passed; ERP production build passed. Targeted ESLint was attempted but reports an existing eact-hooks/set-state-in-effect issue in TableEngine.tsx plus a non-null assertion warning. No test script was found in the package manifests; pnpm is unavailable in the shell.
+- UI and ERP TypeScript checks passed; ERP production build passed. Targeted ESLint was attempted but reports an existing
+eact-hooks/set-state-in-effect issue in TableEngine.tsx plus a non-null assertion warning. No test script was found in the package manifests; pnpm is unavailable in the shell.
 
 
 ## Run 25 — Stabilizing the DataTable scrollbar
@@ -74,7 +75,8 @@
 
 
 ## Run 26 — Supporting standard, drill-down, and hierarchical list views
-- Added a backward-compatible listType option with standard as the default and a discriminated public prop type that requires enderExpandedContent for drill-down and getChildren for hierarchical views.
+- Added a backward-compatible listType option with standard as the default and a discriminated public prop type that requires
+renderExpandedContent for drill-down and getChildren for hierarchical views.
 - Kept standard lists on the existing TableEngine; drill-down lists use its native DataTable rows with independent expand/collapse controls and caller-rendered detail content.
 - Added a generic hierarchical renderer with recursive children, cycle/duplicate identity protection, indentation, expand/collapse controls, and ancestor-preserving shared filtering. The first column remains visible and sorting is disabled in tree mode to keep parent-child order intact.
 - Shared search, filters, saved views, summaries, actions, loading/error/empty states, column controls, and pagination remain in ListLayout/TableEngine. Existing wrapper pages continue using the default standard view.
@@ -101,3 +103,13 @@
 - Module settings, import, reports, and item creation remain clearly identified demo placeholders because those routes/flows are not present.
 - ERP TypeScript check, targeted ESLint, and production build passed.
 
+## Run 30 — Adding the hierarchical Facilities register
+- Added /master/facility using ListLayout with listType=hierarchical; built a nested facility tree from parent_facility_id relationships.
+- Added demo records spanning office, distribution center, warehouse, store, and nested cold storage levels, with all supplied schema fields represented in the table.
+- Added Facility Type, City, and Status inline filters, shared search/advanced filters/views, summary metrics, sticky Facility column, page actions, and a Master Data navigation link.
+- ERP TypeScript check, targeted ESLint, and production build passed; build output includes /master/facility.
+
+## Run 31 — Filtering hierarchy rows independently
+- Fixed filtered facility views so only rows matching the active search/filter are rendered; unmatched ancestors are no longer added to results.
+- Matching descendants are promoted within the filtered hierarchy, preserving nesting among matching rows while removing nonmatching parent context.
+- UI and ERP TypeScript checks, targeted ESLint, and production build passed.
