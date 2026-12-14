@@ -25,6 +25,7 @@ import {
   Banknote,
   FileSpreadsheet,
   FileClock,
+  UserRound,
 } from "lucide-react";
 
 import type {
@@ -231,6 +232,24 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
         href: "/inventory/items",
         icon: Package,
       },
+      {
+        label: "Inventory Status",
+        pageTitle: "Inventory Status",
+        href: "/inventory/status",
+        icon: ClipboardList,
+      },
+      {
+        label: "Inventory Valuation",
+        pageTitle: "Inventory Valuation",
+        href: "/inventory/valuation",
+        icon: ChartNoAxesColumn,
+      },
+      {
+        label: "Inventory Expiry & Low Stock",
+        pageTitle: "Inventory Expiry & Low Stock",
+        href: "/inventory/alerts",
+        icon: AlertTriangle,
+      },
     ],
   },
   {
@@ -246,6 +265,24 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
         label: "Facilities",
         pageTitle: "Facilities",
         href: "/master/facility",
+        icon: Package,
+      },
+      {
+        label: "Customer Master",
+        pageTitle: "Customer Master",
+        href: "/master/customers",
+        icon: Users,
+      },
+      {
+        label: "Customer Retail Master",
+        pageTitle: "Customer Retail Master",
+        href: "/master/retail-customers",
+        icon: UserRound,
+      },
+      {
+        label: "Vendor Master",
+        pageTitle: "Vendor Master",
+        href: "/master/vendors",
         icon: Building2,
       },
     ],
@@ -327,6 +364,12 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
             icon: FileClock,
           },
         ],
+      },
+      {
+        label: "Ledger Transactions",
+        pageTitle: "Ledger Transactions",
+        href: "/accounts/transactions",
+        icon: ReceiptText,
       },
     ],
   },
