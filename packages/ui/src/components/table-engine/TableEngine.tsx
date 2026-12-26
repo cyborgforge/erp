@@ -72,9 +72,9 @@ export function TableEngine<T>({
       </div>
     </div>}
     <DataTable {...props} data={rows} selectedIds={selectedIds} onSelectionChange={setSelectedIds} rowActions={props.rowActions} visibleColumnIds={visibleColumnIds} sort={sort} onSortChange={(next) => { setSort(next); setPage(0); }} renderExpandedContent={props.renderExpandedContent} />
-    {pagination && <><Separator /><div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5"><p className="text-[11px] text-[#7A8799]">{sortedData.length === 0 ? "Showing 0 records" : `Showing ${pageIndex * pageSize + 1}â€“${Math.min((pageIndex + 1) * pageSize, sortedData.length)} of ${sortedData.length} records`}</p><div className="flex items-center gap-3"><span className="text-[11px] text-[#7A8799]">Page {pageIndex + 1} of {pageCount}</span><div className="flex items-center gap-1"><Button variant="outline" size="xs" height={25} paddingX={7} label="Previous" disabled={pageIndex === 0} onClick={() => setPage((value) => Math.max(0, Math.min(value, pageCount - 1) - 1))} className="text-[8px]" /><Button variant="outline" size="xs" height={25} paddingX={7} label="Next" disabled={pageIndex + 1 >= pageCount} onClick={() => setPage((value) => Math.min(pageCount - 1, Math.min(value, pageCount - 1) + 1))} className="text-[8px]" /></div></div></div></>}
+    {pagination && <><Separator /><div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5"><p className="text-[11px] text-[#7A8799]">{sortedData.length === 0 ? "Showing 0 records" : `Showing ${pageIndex * pageSize + 1}${Math.min((pageIndex + 1) * pageSize, sortedData.length)} of ${sortedData.length} records`}</p><div className="flex items-center gap-3"><span className="text-[11px] text-[#7A8799]">Page {pageIndex + 1} of {pageCount}</span><div className="flex items-center gap-1"><Button variant="outline" size="xs" height={25} paddingX={7} label="Previous" disabled={pageIndex === 0} onClick={() => setPage((value) => Math.max(0, Math.min(value, pageCount - 1) - 1))} className="text-[8px]" /><Button variant="outline" size="xs" height={25} paddingX={7} label="Next" disabled={pageIndex + 1 >= pageCount} onClick={() => setPage((value) => Math.min(pageCount - 1, Math.min(value, pageCount - 1) + 1))} className="text-[8px]" /></div></div></div></>}
   </div>;
-}
+} 
 
 export default TableEngine;
 

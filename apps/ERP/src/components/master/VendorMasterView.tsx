@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Building2, CheckCircle2, PauseCircle, Wallet } from "lucide-react";
 import { Badge } from "@erp/ui/components/Badge";
 import type { BadgeVariant } from "@erp/ui/components/Badge";
@@ -126,6 +127,7 @@ function toFormState(vendor?: VendorRecord): VendorFormState {
 }
 
 export function VendorMasterView() {
+  const router = useRouter();
   const [dialogState, setDialogState] = useState<DialogState>(null);
   const [formState, setFormState] = useState<VendorFormState>(() =>
     toFormState(),
@@ -308,6 +310,15 @@ export function VendorMasterView() {
     setDialogState({ mode: "view", vendor });
   };
 
+  const openVendorDetails = (vendor: VendorRecord) => {
+    try {
+      window.sessionStorage.setItem(`erp-master-vendor-${vendor.id}`, JSON.stringify(vendor));
+    } catch {
+      // The detail page falls back to the bundled vendor records.
+    }
+    router.push(`/master/vendors/${encodeURIComponent(vendor.id)}`);
+  };
+
   const handleSaveForm = (event: React.FormEvent) => {
     event.preventDefault();
     const vendorCode = formState.vendorCode.trim().toUpperCase();
@@ -386,7 +397,7 @@ export function VendorMasterView() {
       cell: (v) => (
         <button
           type="button"
-          onClick={() => openViewDialog(v)}
+          onClick={() => openVendorDetails(v)}
           className="whitespace-nowrap font-mono text-[12px] font-semibold text-[#0B57D0] hover:underline"
         >
           {v.vendorCode}
@@ -549,8 +560,13 @@ export function VendorMasterView() {
       emptyLabel="No vendors match your current search or filter criteria."
       rowActions={(vendor) => [
         {
-          id: "view",
-          label: "View",
+          id: "view-details",
+          label: "View details",
+          onSelect: () => openVendorDetails(vendor),
+        },
+        {
+          id: "quick-view",
+          label: "Quick view",
           onSelect: () => openViewDialog(vendor),
         },
         {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, PauseCircle, ShieldCheck, Users } from "lucide-react";
 import { Badge } from "@erp/ui/components/Badge";
 import type { BadgeVariant } from "@erp/ui/components/Badge";
@@ -111,6 +112,7 @@ function toFormState(customer?: RetailCustomerRecord): RetailCustomerFormState {
 }
 
 export function RetailCustomerMasterView() {
+  const router = useRouter();
   const [dialogState, setDialogState] = useState<DialogState>(null);
   const [formState, setFormState] = useState<RetailCustomerFormState>(() =>
     toFormState(),
@@ -288,6 +290,15 @@ export function RetailCustomerMasterView() {
     setDialogState({ mode: "view", customer });
   };
 
+  const openCustomerDetails = (customer: RetailCustomerRecord) => {
+    try {
+      window.sessionStorage.setItem(`erp-master-retail-customer-${customer.id}`, JSON.stringify(customer));
+    } catch {
+      // The detail page falls back to the bundled retail customer records.
+    }
+    router.push(`/master/retail-customers/${encodeURIComponent(customer.id)}`);
+  };
+
   const handleSaveForm = (event: React.FormEvent) => {
     event.preventDefault();
     const customerCode = formState.customerCode.trim().toUpperCase();
@@ -370,7 +381,7 @@ export function RetailCustomerMasterView() {
       cell: (c) => (
         <button
           type="button"
-          onClick={() => openViewDialog(c)}
+          onClick={() => openCustomerDetails(c)}
           className="whitespace-nowrap font-mono text-[12px] font-semibold text-[#0B57D0] hover:underline"
         >
           {c.customerCode}
@@ -523,8 +534,13 @@ export function RetailCustomerMasterView() {
       emptyLabel="No retail customers match your current search or filter criteria."
       rowActions={(customer) => [
         {
-          id: "view",
-          label: "View",
+          id: "view-details",
+          label: "View details",
+          onSelect: () => openCustomerDetails(customer),
+        },
+        {
+          id: "quick-view",
+          label: "Quick view",
           onSelect: () => openViewDialog(customer),
         },
         {

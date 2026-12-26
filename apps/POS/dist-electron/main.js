@@ -1,28 +1,31 @@
-import { BrowserWindow as e, app as t } from "electron";
-import n from "node:path";
-import { fileURLToPath as r } from "node:url";
+import { BrowserWindow, app } from "electron";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 // electron/main.ts
-var i = n.dirname(r(import.meta.url));
-function a() {
-	let t = new e({
+var __dirname = path.dirname(fileURLToPath(import.meta.url));
+function createWindow() {
+	const win = new BrowserWindow({
 		width: 1440,
 		height: 900,
 		minWidth: 1024,
 		minHeight: 700,
 		title: "ERP POS",
 		webPreferences: {
-			preload: n.join(i, "preload.mjs"),
-			contextIsolation: !0,
-			nodeIntegration: !1
+			preload: path.join(__dirname, "preload.mjs"),
+			contextIsolation: true,
+			nodeIntegration: false
 		}
 	});
-	process.env.VITE_DEV_SERVER_URL ? t.loadURL(process.env.VITE_DEV_SERVER_URL) : t.loadFile(n.join(i, "../dist/index.html"));
+	if (process.env.VITE_DEV_SERVER_URL) win.loadURL(process.env.VITE_DEV_SERVER_URL);
+	else win.loadFile(path.join(__dirname, "../dist/index.html"));
 }
-t.whenReady().then(() => {
-	a(), t.on("activate", () => {
-		e.getAllWindows().length === 0 && a();
+app.whenReady().then(() => {
+	createWindow();
+	app.on("activate", () => {
+		if (BrowserWindow.getAllWindows().length === 0) createWindow();
 	});
-}), t.on("window-all-closed", () => {
-	process.platform !== "darwin" && t.quit();
+});
+app.on("window-all-closed", () => {
+	if (process.platform !== "darwin") app.quit();
 });
 export {};

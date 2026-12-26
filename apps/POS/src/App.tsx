@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
+  ArrowLeft,
   ArrowLeftRight,
   ArrowUpDown,
   Banknote,
@@ -9,6 +10,7 @@ import {
   BriefcaseBusiness,
   Check,
   ChevronDown,
+  ClipboardList,
   CreditCard,
   Grid2X2,
   List,
@@ -48,6 +50,18 @@ type Product = {
 
 type CartLine = { productId: string; quantity: number }
 type Bill = { id: number; lines: CartLine[]; customer: string }
+type Customer = { name: string; phone: string; code: string }
+type Sale = {
+  id: string
+  billNumber: number
+  date: string
+  customer: string
+  paymentMethod: string
+  items: { productId: string; name: string; quantity: number; unitPrice: number }[]
+  total: number
+  received: number
+  change: number
+}
 
 const products: Product[] = [
   { id: 'DL-2604', name: 'Dolo 650', generic: 'Paracetamol 650 mg', pack: '15 tablets / strip', price: 30.4, mrp: 32, stock: 184, expiry: '04/28', bin: 'A-12', category: 'Tablets' },
@@ -76,6 +90,24 @@ const initialLines: CartLine[] = [
 ]
 
 const categories = ['All', 'Tablets', 'Syrups', 'Injections', 'Ointments', 'Drops']
+const customers: Customer[] = [
+  { name: 'Walk-in customer', phone: 'No customer selected', code: 'Guest' },
+  { name: 'Ananya Krishnan', phone: '+91 98765 43210', code: 'CUS-1042' },
+  { name: 'Ravi Kumar', phone: '+91 98430 21876', code: 'CUS-1038' },
+  { name: 'Meena Subramaniam', phone: '+91 98941 76520', code: 'CUS-1021' },
+  { name: 'Arjun Srinivasan', phone: '+91 97888 54120', code: 'CUS-1015' },
+]
+const salesStorageKey = 'fluxworks-pos-sales'
+function loadSales(): Sale[] {
+  try {
+    if (typeof window === 'undefined') return []
+    const saved = window.localStorage.getItem(salesStorageKey)
+    const parsed: unknown = saved ? JSON.parse(saved) : []
+    return Array.isArray(parsed) ? parsed as Sale[] : []
+  } catch {
+    return []
+  }
+}
 const money = (amount: number) => `₹${amount.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 
 function App() {
@@ -90,8 +122,15 @@ function App() {
   const [query, setQuery] = useState('')
   const [layout, setLayout] = useState<'grid' | 'list'>('grid')
   const [payment, setPayment] = useState('Cash')
-  const [customerEditing, setCustomerEditing] = useState(false)
+  const [cashDialogOpen, setCashDialogOpen] = useState(false)
+  const [receivedAmount, setReceivedAmount] = useState('')
+  const [customerPickerOpen, setCustomerPickerOpen] = useState(false)
+  const [customerQuery, setCustomerQuery] = useState('')
   const [message, setMessage] = useState('')
+  const [sales, setSales] = useState<Sale[]>(loadSales)
+  const [screen, setScreen] = useState<'billing' | 'sales' | 'sale-detail'>('billing')
+  const [selectedSaleId, setSelectedSaleId] = useState<string | null>(null)
+  const [salesQuery, setSalesQuery] = useState('')
 
   const activeBill = bills.find((bill) => bill.id === activeBillId) ?? bills[0]
   const productMap = useMemo(() => new Map(products.map((product) => [product.id, product])), [])
@@ -99,6 +138,9 @@ function App() {
     const searchText = `${product.name} ${product.generic} ${product.id}`.toLowerCase()
     return (category === 'All' || product.category === category) && searchText.includes(query.toLowerCase())
   })
+  const visibleCustomers = customers.filter((customer) => `${customer.name} ${customer.phone} ${customer.code}`.toLowerCase().includes(customerQuery.toLowerCase()))
+  const visibleSales = sales.filter((sale) => `${sale.id} ${sale.billNumber} ${sale.customer} ${sale.paymentMethod}`.toLowerCase().includes(salesQuery.toLowerCase()))
+  const selectedSale = sales.find((sale) => sale.id === selectedSaleId)
   const cart = activeBill.lines.flatMap((line) => {
     const product = productMap.get(line.productId)
     return product ? [{ ...line, product }] : []
@@ -109,6 +151,14 @@ function App() {
   const discount = cart.reduce((sum, line) => sum + (line.product.mrp - line.product.price) * line.quantity, 0)
   const subtotal = total - discount
   const tax = total - subtotal
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(salesStorageKey, JSON.stringify(sales))
+    } catch {
+      setMessage('Sales could not be saved to local storage')
+    }
+  }, [sales])
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -167,13 +217,42 @@ function App() {
     setMessage(`Bill #${activeBillId} held`)
   }
 
-  function completePayment(method = payment) {
+  function completePayment(method = payment, received = total) {
     if (cart.length === 0) {
       setMessage('Add an item before taking payment')
       return
     }
+    const sale: Sale = {
+      id: `S-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      billNumber: activeBillId,
+      date: new Date().toISOString(),
+      customer: activeBill.customer,
+      paymentMethod: method,
+      items: cart.map(({ product, quantity }) => ({ productId: product.id, name: product.name, quantity, unitPrice: product.price })),
+      total,
+      received,
+      change: Math.max(0, received - total),
+    }
+    setSales((current) => [sale, ...current])
     setMessage(`${method} payment recorded · ${money(total)}`)
     updateActiveBill((bill) => ({ ...bill, lines: [] }))
+  }
+
+  function openCashPayment() {
+    if (cart.length === 0) {
+      setMessage('Add an item before taking payment')
+      return
+    }
+    setPayment('Cash')
+    setReceivedAmount(total.toFixed(2))
+    setCashDialogOpen(true)
+  }
+
+  function saveCashPayment() {
+    const received = Number(receivedAmount)
+    if (!Number.isFinite(received) || received < total) return
+    setCashDialogOpen(false)
+    completePayment('Cash', received)
   }
 
   return (
@@ -181,7 +260,8 @@ function App() {
       <aside className="side-rail" aria-label="Main navigation">
         <button className="rail-primary" aria-label="Create new bill" onClick={newBill}><Plus size={23} /></button>
         <nav className="rail-nav">
-          <button className="rail-button is-active" aria-label="Billing"><ReceiptText size={19} /></button>
+          <button className={`rail-button ${screen === 'billing' ? 'is-active' : ''}`} aria-label="Billing" onClick={() => setScreen('billing')}><ReceiptText size={19} /></button>
+          <button className={`rail-button ${screen !== 'billing' ? 'is-active' : ''}`} aria-label="Sales list" onClick={() => setScreen('sales')}><ClipboardList size={18} /></button>
           <button className="rail-button" aria-label="Inventory"><ArrowUpDown size={18} /></button>
           <button className="rail-button" aria-label="Products"><Box size={18} /></button>
           <button className="rail-button" aria-label="Customers"><UserRound size={18} /></button>
@@ -209,7 +289,7 @@ function App() {
           </div>
         </header>
 
-        <div className="billing-content">
+        {screen === 'billing' ? <div className="billing-content">
           <section className="catalog-panel" aria-label="Product catalogue">
             <div className="bill-tabs-row">
               <div className="bill-tabs">
@@ -266,8 +346,22 @@ function App() {
               <div className="bill-panel-tools"><span>{itemCount} items · {unitCount} units</span><button className="subtle-icon" aria-label="Bill options"><MoreVertical size={17} /></button><button className="subtle-icon close-bill" aria-label="Clear bill" onClick={() => updateActiveBill((bill) => ({ ...bill, lines: [] }))}><X size={16} /></button></div>
             </div>
             <div className="customer-bar">
-              <strong>{activeBill.customer}</strong>
-              {customerEditing ? <input autoFocus className="customer-input" aria-label="Customer name" defaultValue={activeBill.customer === 'Walk-in customer' ? '' : activeBill.customer} placeholder="Customer name" onBlur={(event) => { const value = event.target.value.trim() || 'Walk-in customer'; updateActiveBill((bill) => ({ ...bill, customer: value })); setCustomerEditing(false) }} onKeyDown={(event) => { if (event.key === 'Enter') event.currentTarget.blur() }} /> : <button className="text-link" onClick={() => setCustomerEditing(true)}>{activeBill.customer === 'Walk-in customer' ? 'Add / change' : 'Change'}</button>}
+              <div className="customer-picker">
+                <button className={`customer-picker-trigger ${customerPickerOpen ? 'is-open' : ''}`} aria-expanded={customerPickerOpen} aria-haspopup="listbox" onClick={() => { setCustomerPickerOpen((open) => !open); setCustomerQuery('') }}>
+                  <UserRound size={15} />
+                  <span><small>Customer</small><strong>{activeBill.customer}</strong></span>
+                  <ChevronDown size={14} />
+                </button>
+                {customerPickerOpen && <div className="customer-dropdown">
+                  <label className="customer-search"><Search size={15} /><input autoFocus value={customerQuery} onChange={(event) => setCustomerQuery(event.target.value)} placeholder="Search name or phone" aria-label="Search customers" /></label>
+                  <div className="customer-options" role="listbox" aria-label="Customers">
+                    {visibleCustomers.map((customer) => <button key={customer.code} role="option" aria-selected={activeBill.customer === customer.name} className="customer-option" onClick={() => { updateActiveBill((bill) => ({ ...bill, customer: customer.name })); setCustomerPickerOpen(false); setCustomerQuery('') }}>
+                      <span className="customer-avatar"><UserRound size={14} /></span><span className="customer-option-details"><strong>{customer.name}</strong><small>{customer.phone}</small></span><small className="customer-code">{customer.code}</small>
+                    </button>)}
+                    {visibleCustomers.length === 0 && <div className="customer-empty">No customers found</div>}
+                  </div>
+                </div>}
+              </div>
               <span className="customer-spacer" />
               <button className="mini-action"><Stethoscope size={13} /> Dr: None</button>
               <button className="mini-action">Attach Rx</button>
@@ -292,7 +386,7 @@ function App() {
 
             <div className="payment-actions">
               <div className="payment-methods">
-                <button className={payment === 'Cash' ? 'selected' : ''} onClick={() => { setPayment('Cash'); completePayment('Cash') }}><Banknote size={15} /> Cash</button>
+                <button className={payment === 'Cash' ? 'selected' : ''} onClick={openCashPayment}><Banknote size={15} /> Cash</button>
                 <button className={payment === 'UPI' ? 'selected' : ''} onClick={() => { setPayment('UPI'); completePayment('UPI') }}><QrCode size={15} /> UPI</button>
                 <button className={payment === 'Card' ? 'selected' : ''} onClick={() => { setPayment('Card'); completePayment('Card') }}><CreditCard size={15} /> Card</button>
                 <button className="split-payment" onClick={() => setMessage('Split payment selected')}><ArrowLeftRight size={15} /> Split</button>
@@ -301,8 +395,43 @@ function App() {
               <div className="payment-hint"><span>F2</span> Search <b>·</b> <span>F3</span> Cash <b>·</b> <span>F4</span> UPI <b>·</b> <span>F5</span> Card <b>·</b> <span>F6</span> Hold <b>·</b> <span>Ctrl+N</span> New Bill</div>
             </div>
           </aside>
-        </div>
+        </div> : screen === 'sales' ? <section className="sales-screen" aria-label="Sales list">
+          <div className="sales-heading"><div><h1>Sales list</h1><p>Completed POS transactions saved on this device.</p></div><span className="sales-count">{sales.length} {sales.length === 1 ? 'sale' : 'sales'}</span></div>
+          <label className="sales-search"><Search size={17} /><input value={salesQuery} onChange={(event) => setSalesQuery(event.target.value)} placeholder="Search sale, bill, customer or payment" aria-label="Search sales" />{salesQuery && <button className="clear-search" onClick={() => setSalesQuery('')} aria-label="Clear sales search"><X size={15} /></button>}</label>
+          <div className="sales-table-wrap">
+            <table className="sales-table"><thead><tr><th>Sale / bill</th><th>Date &amp; time</th><th>Customer</th><th>Items</th><th>Payment</th><th className="sales-amount">Total</th></tr></thead><tbody>
+              {visibleSales.map((sale) => <tr key={sale.id} className="sales-row" role="button" tabIndex={0} onClick={() => { setSelectedSaleId(sale.id); setScreen('sale-detail') }} onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setSelectedSaleId(sale.id); setScreen('sale-detail') } }}><td><strong>{sale.id}</strong><small>Bill #{sale.billNumber}</small></td><td>{new Date(sale.date).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</td><td>{sale.customer}</td><td>{sale.items.reduce((count, item) => count + item.quantity, 0)} units<small>{sale.items.map((item) => `${item.name} × ${item.quantity}`).join(', ')}</small></td><td><span className="sale-payment-tag">{sale.paymentMethod}</span></td><td className="sales-amount"><strong>{money(sale.total)}</strong></td></tr>)}
+              {visibleSales.length === 0 && <tr><td colSpan={6} className="sales-empty">{sales.length === 0 ? 'No completed sales yet. Completed payments will appear here.' : 'No sales match your search.'}</td></tr>}
+            </tbody></table>
+          </div>
+        </section> : <section className="sale-detail-screen" aria-label="Sale details">
+          {selectedSale ? <>
+            <button className="sale-detail-back" onClick={() => setScreen('sales')}><ArrowLeft size={16} /> Back to sales</button>
+            <div className="sale-detail-heading"><div><h1>Sale details</h1><p>{selectedSale.id} <span>·</span> Bill #{selectedSale.billNumber}</p></div><span className="sale-payment-tag">{selectedSale.paymentMethod}</span></div>
+            <div className="sale-detail-cards">
+              <article className="sale-info-card"><span>Customer</span><strong>{selectedSale.customer}</strong></article>
+              <article className="sale-info-card"><span>Date &amp; time</span><strong>{new Date(selectedSale.date).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}</strong></article>
+              <article className="sale-info-card"><span>Payment method</span><strong>{selectedSale.paymentMethod}</strong></article>
+            </div>
+            <section className="sale-detail-items">
+              <h2>Items purchased</h2>
+              <div className="sale-detail-table-wrap"><table className="sales-table sale-items-table"><thead><tr><th>Item</th><th>Product ID</th><th>Unit price</th><th>Quantity</th><th className="sales-amount">Amount</th></tr></thead><tbody>
+                {selectedSale.items.map((item) => <tr key={item.productId}><td><strong>{item.name}</strong></td><td>{item.productId}</td><td>{money(item.unitPrice)}</td><td>{item.quantity}</td><td className="sales-amount"><strong>{money(item.unitPrice * item.quantity)}</strong></td></tr>)}
+              </tbody></table></div>
+            </section>
+            <section className="sale-payment-summary"><h2>Payment summary</h2><div><span>Bill total</span><strong>{money(selectedSale.total)}</strong></div><div><span>Received</span><strong>{money(selectedSale.received)}</strong></div><div><span>Change returned</span><strong>{money(selectedSale.change)}</strong></div></section>
+          </> : <div className="sale-detail-missing"><p>This sale is no longer available.</p><button onClick={() => setScreen('sales')}>Back to sales</button></div>}
+        </section>}
       </section>
+      {cashDialogOpen && <div className="dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setCashDialogOpen(false) }}>
+        <section className="cash-dialog" role="dialog" aria-modal="true" aria-labelledby="cash-dialog-title">
+          <div className="cash-dialog-heading"><div><span className="cash-dialog-icon"><Banknote size={18} /></span><div><h2 id="cash-dialog-title">Cash payment</h2><p>Enter the amount received from the customer.</p></div></div><button className="subtle-icon" aria-label="Close payment dialog" onClick={() => setCashDialogOpen(false)}><X size={17} /></button></div>
+          <div className="cash-amount-row"><span>Current bill amount</span><strong>{money(total)}</strong></div>
+          <label className="received-field"><span>Received amount</span><div><span>₹</span><input autoFocus type="number" min="0" step="0.01" value={receivedAmount} onChange={(event) => setReceivedAmount(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') saveCashPayment() }} aria-label="Received amount" /></div></label>
+          <div className={`cash-balance ${Number(receivedAmount) < total ? 'is-due' : ''}`}><span>{Number(receivedAmount) < total ? 'Amount due' : 'Balance to return'}</span><strong>{money(Math.abs((Number(receivedAmount) || 0) - total))}</strong></div>
+          <div className="cash-dialog-actions"><button className="cash-cancel" onClick={() => setCashDialogOpen(false)}>Cancel</button><button className="cash-save" disabled={!Number.isFinite(Number(receivedAmount)) || Number(receivedAmount) < total} onClick={saveCashPayment}>Save payment</button></div>
+        </section>
+      </div>}
       {message && <div className="toast" role="status"><Check size={16} /> {message}<button onClick={() => setMessage('')} aria-label="Dismiss notification"><X size={14} /></button></div>}
     </main>
   )

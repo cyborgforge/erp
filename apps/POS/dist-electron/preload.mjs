@@ -1,1 +1,5 @@
-require("electron").contextBridge.exposeInMainWorld(`electronAPI`,{platform:process.platform,isDesktop:!0});
+// electron/preload.ts
+require("electron").contextBridge.exposeInMainWorld("electronAPI", {
+	platform: process.platform,
+	isDesktop: true
+});

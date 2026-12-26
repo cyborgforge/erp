@@ -124,7 +124,8 @@ export const NAVIGATION_SECTIONS: NavigationSectionConfig[] = [
         icon: ShoppingBag,
         children: [
           {
-            label: "Vendor Bills",
+            label: "Purchase Invoices",
+            pageTitle: "Purchase Invoices",
             href: "/purchases/bills",
             icon: ReceiptText,
             meta: "8 due",
@@ -408,6 +409,22 @@ export function getPageTitle(pathname: string): string {
 
   if (/^\/inventory\/items\/[^/]+$/.test(normalizedPath)) {
     return "Item Details";
+  }
+
+  if (/^\/master\/customers\/[^/]+$/.test(normalizedPath)) {
+    return "Customer Details";
+  }
+
+  if (/^\/master\/retail-customers\/[^/]+$/.test(normalizedPath)) {
+    return "Retail Customer Details";
+  }
+
+  if (/^\/master\/vendors\/[^/]+$/.test(normalizedPath)) {
+    return "Vendor Details";
+  }
+
+  if (/^\/purchases\/bills\/[^/]+$/.test(normalizedPath)) {
+    return "Purchase Invoice Details";
   }
 
   return normalizedPath
